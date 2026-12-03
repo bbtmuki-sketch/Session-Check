@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T23:50:40.525Z",
+  "generated_at": "2026-12-03T04:58:31.968Z",
   "note": "Platzhalter. Wird von scripts/fetch-daily.mjs täglich überschrieben, sobald die GitHub Action läuft.",
   "calendar": {
     "source": "Forex Factory (nfs.faireconomy.media)",
@@ -7,24 +7,24 @@
   },
   "vix": {
     "source": "CBOE",
-    "close": 21.96,
-    "prev_close": 23.81,
-    "change_pct": -7.77,
-    "as_of": "11/30/2026"
+    "close": 18.38,
+    "prev_close": 19.26,
+    "change_pct": -4.57,
+    "as_of": "12/02/2026"
   },
   "spx": {
     "source": "Yahoo Finance (inoffiziell)",
-    "close": 7404.2001953125,
-    "prev_close": 7344.72998046875,
-    "change_pct": 0.81,
-    "as_of": "2026-12-01"
+    "close": 7401.259765625,
+    "prev_close": 7404.2001953125,
+    "change_pct": -0.04,
+    "as_of": "2026-12-02"
   },
   "cftc_tff": {
     "source": "CFTC Traders in Financial Futures",
     "status": "ok",
     "market": "E-MINI S&P 500 - CHICAGO MERCANTILE EXCHANGE",
     "report_date": "2026-11-24",
-    "age_days": 8,
+    "age_days": 9,
     "dealer_net": -842630,
     "leveraged_net": -232437
   }
