@@ -1,62 +1,72 @@
 // fetch-daily.mjs
 // Läuft in GitHub Actions (Node 20+, eingebautes fetch). Kein API-Key nötig.
-// Schreibt data/daily.json. Bei Fehlern: alter Stand bleibt erhalten, Fehler wird geloggt.
+// Schreibt data/daily.json. Bei Fehlern wird der Fehler pro Quelle geloggt, der Rest läuft weiter.
 //
-// STATUS DER QUELLEN:
-//   Forex Factory  -> VERIFIZIERT (öffentlicher, dokumentierter JSON-Feed)
-//   CBOE VIX       -> VERIFIZIERT (offizielle CBOE-CSV)
-//   Stooq SPX      -> weitgehend verlässlich, aber inoffiziell -> beim ersten Lauf prüfen
-//   CFTC TFF       -> UNVERIFIZIERT. Feldnamen/Marktbezeichnung sind Socrata-Standardnamen,
-//                     aber nicht live gegen die aktuelle API getestet. Das Skript loggt beim
-//                     ersten Lauf die rohen Felder, damit du sie kontrollieren kannst, und
-//                     bricht kontrolliert ab statt falsche Werte zu schreiben.
+// QUELLEN (Stand: im echten Betrieb beobachtet):
+//   Forex Factory  -> Feed hat: title, country, date, impact, forecast, previous.
+//                     KEIN Feld für das tatsächliche Ergebnis (actual) -> wird nicht angezeigt.
+//   CBOE VIX       -> offizielle CSV, liefert nur Tagesschlusskurse (Vortag).
+//   SPX            -> Stooq blockt GitHub-Server (HTTP 403), Yahoo springt ein (inoffiziell).
+//   CFTC TFF       -> Marktcode 13874A = E-mini S&P 500, Stand wöchentlich, bis zu ~8 Tage alt.
+//
+// WICHTIG: GitHub startet geplante Läufe oft Stunden nach der Cron-Zeit. Die Seite zeigt
+// deshalb "Stand der Daten" und warnt, wenn die Daten nicht von heute sind.
 
 import { writeFile, readFile } from "node:fs/promises";
 
 const OUT_PATH = new URL("../data/daily.json", import.meta.url);
 const VIENNA_TZ = "Europe/Vienna";
 
-function todayInVienna() {
-  const fmt = new Intl.DateTimeFormat("en-CA", {
-    timeZone: VIENNA_TZ,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  });
-  return fmt.format(new Date()); // YYYY-MM-DD
+// Forex Factory nicht öfter als nötig abrufen (Sperrgefahr). Mehrere Läufe pro Tag sind ok,
+// der Feed wird aber höchstens alle 5 Stunden neu geholt.
+const CALENDAR_MIN_AGE_MS = 5 * 60 * 60 * 1000;
+
+// Datum (YYYY-MM-DD) und Uhrzeit (HH:MM) in Wiener Zeit
+function viennaParts(d = new Date()) {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat("en-CA", {
+      timeZone: VIENNA_TZ,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    })
+      .formatToParts(d)
+      .map((x) => [x.type, x.value])
+  );
+  return { date: `${p.year}-${p.month}-${p.day}`, time: `${p.hour}:${p.minute}` };
 }
 
 // ---------- 1. Forex Factory Kalender ----------
-// Doku/Community-Konsens: https://nfs.faireconomy.media/ff_calendar_thisweek.json
-// WICHTIG: laut Betreiber max. 1x/Tag abrufen, sonst IP-Sperre. Dieses Skript läuft
-// per Cron genau 1x täglich — nicht öfter aufrufen.
+// https://nfs.faireconomy.media/ff_calendar_thisweek.json  (nextweek-Feed existiert nicht, 404)
+// Gespeichert werden ALLE roten USD-Termine der Woche mit Datum. Welche davon "heute" sind,
+// entscheidet die Seite beim Öffnen anhand des aktuellen Datums.
 async function fetchCalendar() {
   const res = await fetch("https://nfs.faireconomy.media/ff_calendar_thisweek.json", {
     headers: { "User-Agent": "session-bias-dashboard/1.0 (personal use)" },
   });
   if (!res.ok) throw new Error(`Forex Factory: HTTP ${res.status}`);
   const rows = await res.json();
+  if (!Array.isArray(rows)) throw new Error("Forex Factory: unerwartetes Format");
 
-  const today = todayInVienna();
-  const events = rows
+  return rows
     .filter((r) => r.country === "USD" && r.impact === "High")
     .map((r) => {
-      const d = new Date(r.date); // ISO mit Offset laut Feed
-      const vienna = new Intl.DateTimeFormat("en-CA", {
-        timeZone: VIENNA_TZ,
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false,
-      }).format(d);
-      return { title: r.title, time_vienna: vienna, day: vienna.slice(0, 10) };
+      const d = new Date(r.date);
+      if (Number.isNaN(d.getTime())) return null;
+      const v = viennaParts(d);
+      return {
+        date: v.date,
+        time_vienna: v.time,
+        title: String(r.title ?? ""),
+        forecast: r.forecast || null,
+        previous: r.previous || null,
+      };
     })
-    .filter((e) => e.day === today)
-    .map((e) => ({ title: e.title, time_vienna: e.time_vienna.slice(11) }));
-
-  return events;
+    .filter(Boolean)
+    .sort((x, y) => (x.date + x.time_vienna).localeCompare(y.date + y.time_vienna));
 }
 
 // ---------- 2. CBOE VIX ----------
@@ -208,22 +218,43 @@ async function main() {
   }
 
   const out = { ...previous, generated_at: new Date().toISOString() };
+  delete out.note;
 
-  try {
-    out.calendar = {
-      source: "Forex Factory (nfs.faireconomy.media)",
-      events_today_high_impact_usd: await fetchCalendar(),
-    };
-  } catch (e) {
-    console.error("Kalender-Fehler:", e.message);
-    out.calendar = { ...previous.calendar, error: e.message };
+  // Kalender: nur neu holen, wenn der letzte Abruf älter als 5 Stunden ist
+  const pc = previous.calendar;
+  const calendarFresh =
+    pc &&
+    !pc.error &&
+    Array.isArray(pc.events_week_high_impact_usd) &&
+    pc.refreshed_at &&
+    Date.now() - new Date(pc.refreshed_at).getTime() < CALENDAR_MIN_AGE_MS;
+
+  if (calendarFresh) {
+    console.log("Kalender: vor weniger als 5 Stunden geholt, Feed wird geschont.");
+  } else {
+    try {
+      const events = await fetchCalendar();
+      out.calendar = {
+        source: "Forex Factory (nfs.faireconomy.media)",
+        refreshed_at: new Date().toISOString(),
+        events_week_high_impact_usd: events,
+      };
+      console.log(`Kalender: ${events.length} rote USD-Termine in dieser Woche.`);
+    } catch (e) {
+      console.error("Kalender-Fehler:", describe(e));
+      out.calendar = {
+        source: "Forex Factory (nfs.faireconomy.media)",
+        refreshed_at: pc?.refreshed_at ?? null,
+        error: describe(e),
+      };
+    }
   }
 
   try {
     out.vix = { source: "CBOE", ...(await fetchVix()) };
   } catch (e) {
-    console.error("VIX-Fehler:", e.message);
-    out.vix = { ...previous.vix, error: e.message };
+    console.error("VIX-Fehler:", describe(e));
+    out.vix = { ...previous.vix, error: describe(e) };
   }
 
   try {
@@ -239,11 +270,11 @@ async function main() {
       ...(await fetchCftc()),
     };
   } catch (e) {
-    console.error("CFTC-Fehler (erwartet unverifiziert):", e.message);
+    console.error("CFTC-Fehler:", describe(e));
     out.cftc_tff = {
       source: "CFTC Traders in Financial Futures",
-      status: "unverified",
-      error: e.message,
+      status: "error",
+      error: describe(e),
     };
   }
 
