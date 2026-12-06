@@ -98,7 +98,27 @@
     color: var(--accent);
     flex-shrink: 0;
   }
+  .event-row .vals {
+    font-family: ui-monospace, "SF Mono", Consolas, monospace;
+    font-size: 11.5px;
+    color: var(--text-dim);
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .event-row .name { text-align: right; }
   .muted { color: var(--text-dim); font-size: 13px; }
+  .banner {
+    display: none;
+    border: 1px solid var(--high);
+    border-left-width: 4px;
+    background: #2a1a15;
+    color: var(--text);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    margin: 0 0 22px;
+    font-size: 13px;
+  }
+  .banner.show { display: block; }
   .stale-badge {
     display: inline-block;
     font-size: 11px;
@@ -188,10 +208,13 @@
   <header class="masthead">
     <h1>Session-Check</h1>
     <div class="date" id="today-label"></div>
+    <div class="date" id="data-stand"></div>
   </header>
 
+  <div class="banner" id="stale-banner" role="alert"></div>
+
   <section>
-    <h2>Kalender heute (USD, hohe Relevanz)</h2>
+    <h2>Kalender heute (USD, hohe Relevanz, Wiener Zeit)</h2>
     <div class="panel" id="calendar-panel">
       <span class="muted">wird geladen…</span>
     </div>
@@ -238,7 +261,7 @@
 
   <div class="disclaimer">
     Keine Anlage- oder Handelsempfehlung. Rein regelbasierte Prozess-Checkliste aus
-    öffentlich zugänglichen Daten (Forex Factory, CBOE, Stooq, CFTC) und deinen Eingaben.
+    öffentlich zugänglichen Daten (Forex Factory, CBOE, Yahoo Finance, CFTC) und deinen Eingaben.
     Trifft keine Aussage über die tatsächliche institutionelle Positionierung während der Session.
   </div>
 
@@ -272,12 +295,73 @@ async function loadData() {
   render();
 }
 
+const esc = (v) =>
+  String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function viennaDate(d = new Date()) {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: VIENNA_TZ, year: "numeric", month: "2-digit", day: "2-digit",
+  }).format(d); // YYYY-MM-DD
+}
+
+function isWeekend(d = new Date()) {
+  const wd = new Intl.DateTimeFormat("en-US", { timeZone: VIENNA_TZ, weekday: "short" }).format(d);
+  return wd === "Sat" || wd === "Sun";
+}
+
+// Wann wurden die Daten zuletzt geschrieben, und sind sie von heute?
+function dataFreshness() {
+  if (!DATA || !DATA.generated_at) return { known: false, fromToday: false, label: "" };
+  const g = new Date(DATA.generated_at);
+  if (Number.isNaN(g.getTime())) return { known: false, fromToday: false, label: "" };
+  const label = new Intl.DateTimeFormat("de-AT", {
+    timeZone: VIENNA_TZ, weekday: "short", day: "2-digit", month: "2-digit",
+    hour: "2-digit", minute: "2-digit", hour12: false,
+  }).format(g);
+  return { known: true, fromToday: viennaDate(g) === viennaDate(), label };
+}
+
+// Warnung nur an Werktagen: am Wochenende sind Freitagsdaten normal.
+function staleWarning() {
+  const f = dataFreshness();
+  if (!DATA) return "Marktdaten konnten nicht geladen werden. Kalender und Kontext bitte selbst prüfen.";
+  if (!f.known) return "Das Alter der Daten ist unbekannt. Rote Termine bitte selbst prüfen.";
+  if (!f.fromToday && !isWeekend()) {
+    return `Daten nicht von heute (Stand ${f.label}). Kalender, VIX und SPX können veraltet sein — rote Termine bitte selbst prüfen.`;
+  }
+  return "";
+}
+
+function fmtAsOf(s) {
+  if (!s) return "";
+  let m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s); // CBOE: MM/DD/YYYY
+  if (m) return `${m[2]}.${m[1]}.`;
+  m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s); // Yahoo: YYYY-MM-DD
+  if (m) return `${m[3]}.${m[2]}.`;
+  return s;
+}
+
+function todaysEvents() {
+  const week = DATA && DATA.calendar && DATA.calendar.events_week_high_impact_usd;
+  if (!Array.isArray(week)) return null;
+  const today = viennaDate();
+  return week.filter((e) => e.date === today);
+}
+
 function render() {
   const todayLabel = document.getElementById("today-label");
   const now = new Date();
   todayLabel.textContent = new Intl.DateTimeFormat("de-AT", {
     timeZone: VIENNA_TZ, weekday: "long", day: "2-digit", month: "long",
   }).format(now);
+
+  const f = dataFreshness();
+  document.getElementById("data-stand").textContent = f.known ? `Daten-Stand: ${f.label}` : "Daten-Stand: unbekannt";
+
+  const banner = document.getElementById("stale-banner");
+  const warn = staleWarning();
+  banner.textContent = warn;
+  banner.classList.toggle("show", warn !== "");
 
   renderCalendar();
   renderContext();
@@ -289,17 +373,30 @@ function renderCalendar() {
     el.innerHTML = `<span class="muted">Keine Daten verfügbar — data/daily.json fehlt oder ist leer.</span>`;
     return;
   }
-  const events = DATA.calendar.events_today_high_impact_usd || [];
   if (DATA.calendar.error) {
-    el.innerHTML = `<span class="muted">Kalender-Abruf fehlgeschlagen: ${DATA.calendar.error}</span>`;
+    el.innerHTML = `<span class="muted">Kalender-Abruf fehlgeschlagen: ${esc(DATA.calendar.error)}</span>`;
+    return;
+  }
+  const events = todaysEvents();
+  if (events === null) {
+    el.innerHTML = `<span class="muted">Kalenderdaten fehlen noch im neuen Format — Workflow einmal starten.</span>`;
     return;
   }
   if (!events.length) {
-    el.innerHTML = `<span class="muted">Keine roten USD-Termine für heute.</span>`;
+    const f = dataFreshness();
+    el.innerHTML = f.known && !f.fromToday && !isWeekend()
+      ? `<span class="muted">Keine Termine in den Daten, aber die Daten sind nicht von heute. Kalender bitte selbst prüfen.</span>`
+      : `<span class="muted">Keine roten USD-Termine für heute.</span>`;
     return;
   }
   el.innerHTML = events
-    .map((e) => `<div class="event-row"><span class="time">${e.time_vienna}</span><span>${e.title}</span></div>`)
+    .map((e) => {
+      const parts = [];
+      if (e.forecast) parts.push(`Prognose ${esc(e.forecast)}`);
+      if (e.previous) parts.push(`Vorher ${esc(e.previous)}`);
+      const vals = parts.length ? `<div class="vals">${parts.join(" · ")}</div>` : "";
+      return `<div class="event-row"><span class="time">${esc(e.time_vienna)}</span><span class="name">${esc(e.title)}${vals}</span></div>`;
+    })
     .join("");
 }
 
@@ -311,14 +408,14 @@ function renderContext() {
   }
   const rows = [];
 
+  // VIX bewusst ohne Rot/Grün: ein Rückgang ist keine Warnung, ein Anstieg kein Signal.
   if (DATA.vix && DATA.vix.close != null) {
-    const dir = DATA.vix.change_pct > 0 ? "up" : DATA.vix.change_pct < 0 ? "down" : "";
-    rows.push(`<div class="stat-row"><span class="label">VIX</span>
-      <span class="value ${dir}">${DATA.vix.close.toFixed(2)} (${fmtPct(DATA.vix.change_pct)})</span></div>`);
+    rows.push(`<div class="stat-row"><span class="label">VIX ${DATA.vix.as_of ? `<span class="stale-badge">Stand ${esc(fmtAsOf(DATA.vix.as_of))}</span>` : ""}</span>
+      <span class="value">${DATA.vix.close.toFixed(2)} (${fmtPct(DATA.vix.change_pct)})</span></div>`);
   }
   if (DATA.spx && DATA.spx.close != null) {
     const dir = DATA.spx.change_pct > 0 ? "up" : DATA.spx.change_pct < 0 ? "down" : "";
-    rows.push(`<div class="stat-row"><span class="label">SPX</span>
+    rows.push(`<div class="stat-row"><span class="label">SPX ${DATA.spx.as_of ? `<span class="stale-badge">Stand ${esc(fmtAsOf(DATA.spx.as_of))}</span>` : ""}</span>
       <span class="value ${dir}">${DATA.spx.close.toFixed(2)} (${fmtPct(DATA.spx.change_pct)})</span></div>`);
   }
   if (DATA.cftc_tff && DATA.cftc_tff.status === "ok") {
@@ -359,6 +456,12 @@ function buildChecklist() {
     return items;
   }
 
+  // Datenlage zuerst: eine veraltete Anzeige darf nicht beruhigen
+  const warn = staleWarning();
+  if (warn) {
+    items.push({ severity: "high", tag: "Daten", text: warn });
+  }
+
   // Stimmung
   if (mood <= 2) {
     items.push({
@@ -378,6 +481,13 @@ function buildChecklist() {
       text: "Verlust — erst nach bestätigtem Setup wieder einsteigen, keine sofortige Re-Entry aus Frust.",
     });
   }
+  if (trade === "win") {
+    items.push({
+      severity: "med",
+      tag: "Letzter Trade",
+      text: "Gewinn — Size nicht erhöhen, Tagesziel und Verlustlimit vorher festlegen. Nach Gewinnen sinkt die Vorsicht schnell.",
+    });
+  }
 
   // Kombination: Verlust + schlechte Stimmung = höchstes Revenge-Trade-Risiko
   if (trade === "loss" && mood <= 2) {
@@ -388,9 +498,8 @@ function buildChecklist() {
     });
   }
 
-  // Kalender
-  const events = (DATA && DATA.calendar && DATA.calendar.events_today_high_impact_usd) || [];
-  events.forEach((e) => {
+  // Kalender (heutige Termine aus den Wochendaten)
+  (todaysEvents() || []).forEach((e) => {
     items.push({
       severity: "med",
       tag: "Termin",
@@ -436,7 +545,9 @@ function buildChecklist() {
     text: "Risiko pro Trade und Tagesverlustlimit vor der ersten Position festlegen, nicht danach.",
   });
 
-  return items;
+  // Rot zuerst, dann Gelb, dann Grün; innerhalb gleicher Stufe bleibt die Reihenfolge
+  const order = { high: 0, med: 1, low: 2 };
+  return items.sort((a, b) => order[a.severity] - order[b.severity]);
 }
 
 document.getElementById("generate-btn").addEventListener("click", () => {
@@ -445,7 +556,7 @@ document.getElementById("generate-btn").addEventListener("click", () => {
   out.innerHTML = items
     .map(
       (i) => `<div class="checklist-item ${i.severity}">
-        <span class="tag">${i.tag}</span>${i.text}
+        <span class="tag">${esc(i.tag)}</span>${esc(i.text)}
       </div>`
     )
     .join("");
