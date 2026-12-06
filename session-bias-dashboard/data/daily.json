@@ -1,44 +1,88 @@
 {
-  "generated_at": "2026-12-04T05:55:59.244Z",
-  "note": "Platzhalter. Wird von scripts/fetch-daily.mjs täglich überschrieben, sobald die GitHub Action läuft.",
+  "generated_at": "2026-12-06T17:26:27.347Z",
   "calendar": {
     "source": "Forex Factory (nfs.faireconomy.media)",
-    "events_today_high_impact_usd": [
+    "refreshed_at": "2026-12-06T17:26:27.489Z",
+    "events_week_high_impact_usd": [
       {
-        "title": "Average Hourly Earnings m/m",
-        "time_vienna": " 14:30"
+        "date": "2026-12-09",
+        "time_vienna": "20:00",
+        "title": "Federal Funds Rate",
+        "forecast": "4.25%",
+        "previous": "4.00%"
       },
       {
-        "title": "Non-Farm Employment Change",
-        "time_vienna": " 14:30"
+        "date": "2026-12-09",
+        "time_vienna": "20:00",
+        "title": "FOMC Economic Projections",
+        "forecast": null,
+        "previous": null
       },
       {
-        "title": "Unemployment Rate",
-        "time_vienna": " 14:30"
+        "date": "2026-12-09",
+        "time_vienna": "20:00",
+        "title": "FOMC Statement",
+        "forecast": null,
+        "previous": null
+      },
+      {
+        "date": "2026-12-09",
+        "time_vienna": "20:30",
+        "title": "FOMC Press Conference",
+        "forecast": null,
+        "previous": null
+      },
+      {
+        "date": "2026-12-10",
+        "time_vienna": "14:30",
+        "title": "Core CPI m/m",
+        "forecast": "0.2%",
+        "previous": "0.3%"
+      },
+      {
+        "date": "2026-12-10",
+        "time_vienna": "14:30",
+        "title": "Core CPI y/y",
+        "forecast": "2.9%",
+        "previous": "2.6%"
+      },
+      {
+        "date": "2026-12-10",
+        "time_vienna": "14:30",
+        "title": "CPI m/m",
+        "forecast": "-0.1%",
+        "previous": "0.4%"
+      },
+      {
+        "date": "2026-12-10",
+        "time_vienna": "14:30",
+        "title": "CPI y/y",
+        "forecast": "3.7%",
+        "previous": "3.7%"
       }
     ]
   },
   "vix": {
     "source": "CBOE",
-    "close": 18.46,
-    "prev_close": 18.38,
-    "change_pct": 0.44,
-    "as_of": "12/03/2026"
+    "close": 21.67,
+    "prev_close": 18.46,
+    "change_pct": 17.39,
+    "as_of": "12/04/2026"
   },
   "spx": {
     "source": "Yahoo Finance (inoffiziell)",
-    "close": 7405.97998046875,
-    "prev_close": 7401.259765625,
-    "change_pct": 0.06,
-    "as_of": "2026-12-03"
+    "close": 7297.06982421875,
+    "prev_close": 7405.97998046875,
+    "change_pct": -1.47,
+    "as_of": "2026-12-04"
   },
   "cftc_tff": {
     "source": "CFTC Traders in Financial Futures",
     "status": "ok",
     "market": "E-MINI S&P 500 - CHICAGO MERCANTILE EXCHANGE",
-    "report_date": "2026-11-24",
-    "age_days": 10,
-    "dealer_net": -842630,
-    "leveraged_net": -232437
+    "report_date": "2026-12-01",
+    "age_days": 6,
+    "dealer_net": -816099,
+    "leveraged_net": -248360
   }
 }
