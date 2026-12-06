@@ -1,0 +1,45 @@
+name: Option Levels (NQ/ES)
+
+on:
+  schedule:
+    # 13:05 UTC: vor US-Eröffnung, mit frischem Open Interest vom Vortag
+    - cron: "5 13 * * 1-5"
+    # 21:35 UTC: nach Kassa-Schluss
+    - cron: "35 21 * * 1-5"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: option-levels
+  cancel-in-progress: false
+
+jobs:
+  levels:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Levels berechnen
+        run: python option-levels/fetch_levels.py
+
+      - name: Änderungen committen
+        run: |
+          git config user.name "option-levels-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add option-levels/levels.txt option-levels/levels.json
+          if git diff --cached --quiet; then
+            echo "Keine Änderungen."
+            exit 0
+          fi
+          git commit -m "Option Levels $(date -u +'%Y-%m-%d %H:%M') UTC"
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 5
+          done
+          exit 1
