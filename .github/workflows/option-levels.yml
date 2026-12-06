@@ -25,6 +25,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: yfinance installieren
+        run: pip install --quiet yfinance
+
       - name: Levels berechnen
         run: python option-levels/fetch_levels.py
 
