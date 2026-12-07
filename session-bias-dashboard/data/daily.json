@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-07T15:41:09.821Z",
+  "generated_at": "2026-12-07T17:34:50.447Z",
   "calendar": {
     "source": "Forex Factory (nfs.faireconomy.media)",
-    "refreshed_at": "2026-12-07T12:11:51.446Z",
+    "refreshed_at": "2026-12-07T17:34:50.586Z",
     "events_week_high_impact_usd": [
       {
         "date": "2026-12-09",
@@ -71,9 +71,9 @@
   },
   "spx": {
     "source": "Yahoo Finance (inoffiziell)",
-    "close": 7241.06982421875,
+    "close": 7206.72998046875,
     "prev_close": 7297.06982421875,
-    "change_pct": -0.77,
+    "change_pct": -1.24,
     "as_of": "2026-12-07"
   },
   "cftc_tff": {
