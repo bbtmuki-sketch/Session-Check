@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-11T06:30:21Z",
+  "generated_utc": "2026-12-11T11:07:28Z",
   "ref_close_utc": "2026-12-10T21:00:00Z",
   "source": "Yahoo Finance (yfinance), Index-Optionen, ETF als Ersatz",
   "markets": {
@@ -8,7 +8,7 @@
       "options_from": "^NDX",
       "scale": 1.0,
       "index_spot": 25980.12,
-      "options_used": 1050,
+      "options_used": 1029,
       "levels": [
         {
           "type": "CW",
@@ -37,14 +37,14 @@
         {
           "type": "OI",
           "name": "OI #3",
-          "index_strike": 26000.0,
-          "oi": 2038
+          "index_strike": 26800.0,
+          "oi": 1933
         },
         {
           "type": "OI",
           "name": "OI #4",
-          "index_strike": 26800.0,
-          "oi": 1933
+          "index_strike": 26000.0,
+          "oi": 1861
         },
         {
           "type": "OI",
@@ -59,7 +59,7 @@
       "options_from": "^SPX",
       "scale": 1.0,
       "index_spot": 7046.57,
-      "options_used": 4038,
+      "options_used": 3997,
       "levels": [
         {
           "type": "CW",
