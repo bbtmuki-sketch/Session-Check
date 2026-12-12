@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-12T06:27:49Z",
+  "generated_utc": "2026-12-12T11:28:54Z",
   "ref_close_utc": "2026-12-11T21:00:00Z",
   "source": "Yahoo Finance (yfinance), Index-Optionen, ETF als Ersatz",
   "markets": {
@@ -8,7 +8,7 @@
       "options_from": "^NDX",
       "scale": 1.0,
       "index_spot": 26312.85,
-      "options_used": 1026,
+      "options_used": 1027,
       "levels": [
         {
           "type": "CW",
@@ -25,7 +25,7 @@
         {
           "type": "GF",
           "name": "Gamma Flip ca.",
-          "index_strike": 25981.16,
+          "index_strike": 25981.18,
           "oi": 0
         },
         {
@@ -65,7 +65,7 @@
       "options_from": "^SPX",
       "scale": 1.0,
       "index_spot": 7066.17,
-      "options_used": 3952,
+      "options_used": 3954,
       "levels": [
         {
           "type": "CW",
