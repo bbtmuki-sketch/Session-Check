@@ -1,73 +1,45 @@
 {
-  "generated_at": "2026-12-11T22:26:58.616Z",
+  "generated_at": "2026-12-14T09:33:44.829Z",
   "calendar": {
     "source": "Forex Factory (nfs.faireconomy.media)",
-    "refreshed_at": "2026-12-11T18:43:42.607Z",
+    "refreshed_at": "2026-12-14T09:33:44.984Z",
     "events_week_high_impact_usd": [
       {
-        "date": "2026-12-09",
-        "time_vienna": "20:00",
-        "title": "Federal Funds Rate",
-        "forecast": "4.25%",
-        "previous": "4.00%"
-      },
-      {
-        "date": "2026-12-09",
-        "time_vienna": "20:00",
-        "title": "FOMC Economic Projections",
-        "forecast": null,
-        "previous": null
-      },
-      {
-        "date": "2026-12-09",
-        "time_vienna": "20:00",
-        "title": "FOMC Statement",
-        "forecast": null,
-        "previous": null
-      },
-      {
-        "date": "2026-12-09",
-        "time_vienna": "20:30",
-        "title": "FOMC Press Conference",
-        "forecast": null,
-        "previous": null
-      },
-      {
-        "date": "2026-12-10",
+        "date": "2026-12-15",
         "time_vienna": "14:30",
-        "title": "Core CPI m/m",
+        "title": "Core PPI m/m",
         "forecast": "0.2%",
         "previous": "0.3%"
       },
       {
-        "date": "2026-12-10",
+        "date": "2026-12-15",
         "time_vienna": "14:30",
-        "title": "Core CPI y/y",
-        "forecast": "2.9%",
-        "previous": "2.6%"
+        "title": "PPI m/m",
+        "forecast": "-0.2%",
+        "previous": "0.3%"
       },
       {
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "time_vienna": "14:30",
-        "title": "CPI m/m",
+        "title": "Core Retail Sales m/m",
         "forecast": "-0.1%",
-        "previous": "0.4%"
+        "previous": "0.6%"
       },
       {
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "time_vienna": "14:30",
-        "title": "CPI y/y",
-        "forecast": "3.7%",
-        "previous": "3.7%"
+        "title": "Retail Sales m/m",
+        "forecast": "0.0%",
+        "previous": "0.2%"
       }
     ]
   },
   "vix": {
     "source": "CBOE",
-    "close": 26.23,
-    "prev_close": 20.73,
-    "change_pct": 26.53,
-    "as_of": "12/10/2026"
+    "close": 23.25,
+    "prev_close": 26.23,
+    "change_pct": -11.36,
+    "as_of": "12/11/2026"
   },
   "spx": {
     "source": "Yahoo Finance (inoffiziell)",
@@ -81,7 +53,7 @@
     "status": "ok",
     "market": "E-MINI S&P 500 - CHICAGO MERCANTILE EXCHANGE",
     "report_date": "2026-12-08",
-    "age_days": 4,
+    "age_days": 6,
     "dealer_net": -840626,
     "leveraged_net": -228878
   }
