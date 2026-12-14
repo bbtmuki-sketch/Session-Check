@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T18:00:51.984Z",
+  "generated_at": "2026-12-14T21:07:51.246Z",
   "calendar": {
     "source": "Forex Factory (nfs.faireconomy.media)",
     "refreshed_at": "2026-12-14T18:00:52.147Z",
@@ -43,9 +43,9 @@
   },
   "spx": {
     "source": "Yahoo Finance (inoffiziell)",
-    "close": 7015.06005859375,
+    "close": 6984.580078125,
     "prev_close": 7066.169921875,
-    "change_pct": -0.72,
+    "change_pct": -1.15,
     "as_of": "2026-12-14"
   },
   "cftc_tff": {
