@@ -109,9 +109,9 @@ def fetch_market(cfg: dict, today: date):
 
 # ---------------------------------------------------------------- Rechnen
 
-def max_pain(rows, today: date):
+def max_pain(rows, today: date, min_dte: int = 0):
     """Max Pain des nächsten Verfalls: der Strike, an dem die Optionskäufer am wenigsten auszahlen."""
-    exps = sorted({e for e, cp, s, oi, iv in rows if (e - today).days >= 0 and oi > 0})
+    exps = sorted({e for e, cp, s, oi, iv in rows if (e - today).days >= min_dte and oi > 0})
     if not exps:
         return None, None
     exp = exps[0]
@@ -131,7 +131,7 @@ def max_pain(rows, today: date):
     return min(strikes, key=payout), exp
 
 
-def compute(spot: float, rows, today: date) -> dict:
+def compute(spot: float, rows, today: date, min_dte: int = 0) -> dict:
     call_oi, put_oi, gex = defaultdict(float), defaultdict(float), defaultdict(float)
     used = 0
     for exp, cp, strike, oi, iv in rows:
@@ -185,7 +185,7 @@ def compute(spot: float, rows, today: date) -> dict:
     for i, s in enumerate(top, 1):
         levels.append(("OI", f"OI #{i}", s, total[s]))
 
-    mp, mp_exp = max_pain(rows, today)
+    mp, mp_exp = max_pain(rows, today, min_dte)
     if mp is not None:
         levels.append(("MP", f"Max Pain {mp_exp:%d.%m.}", mp, 0))
     return {"spot": round(spot, 2), "options_used": used, "levels": levels}
@@ -219,6 +219,8 @@ def main() -> int:
     now = datetime.now(timezone.utc)
     ref = last_close_utc(now)
     today = now.astimezone(NY).date()
+    # Nach Kassa-Schluss (16:00 NY) ist der heutige Verfall abgelaufen -> Max Pain vom nächsten Verfall
+    mp_min_dte = 1 if now.astimezone(NY).time() >= time(16, 0) else 0
 
     out = {"generated_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
            "ref_close_utc": ref.strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -236,7 +238,7 @@ def main() -> int:
                 rows, src, scale = selftest_rows(spot, 100 if fut == "NQ" else 25, today), "selftest", 1.0
             else:
                 spot, rows, src, scale = fetch_market(cfg, today)
-            res = compute(spot, rows, today)
+            res = compute(spot, rows, today, mp_min_dte)
         except Exception as e:  # ein Markt darf ausfallen, der andere bleibt
             print(f"[{fut}] FEHLER: {e}", file=sys.stderr)
             errors += 1
