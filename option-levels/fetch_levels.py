@@ -109,6 +109,28 @@ def fetch_market(cfg: dict, today: date):
 
 # ---------------------------------------------------------------- Rechnen
 
+def max_pain(rows, today: date):
+    """Max Pain des nächsten Verfalls: der Strike, an dem die Optionskäufer am wenigsten auszahlen."""
+    exps = sorted({e for e, cp, s, oi, iv in rows if (e - today).days >= 0 and oi > 0})
+    if not exps:
+        return None, None
+    exp = exps[0]
+    calls, puts = defaultdict(float), defaultdict(float)
+    for e, cp, strike, oi, iv in rows:
+        if e != exp or oi <= 0:
+            continue
+        (calls if cp == "C" else puts)[round(strike, 2)] += oi
+    strikes = sorted(set(calls) | set(puts))
+    if len(strikes) < 3:
+        return None, None
+
+    def payout(k):
+        return (sum(oi * (k - s) for s, oi in calls.items() if s < k)
+                + sum(oi * (s - k) for s, oi in puts.items() if s > k))
+
+    return min(strikes, key=payout), exp
+
+
 def compute(spot: float, rows, today: date) -> dict:
     call_oi, put_oi, gex = defaultdict(float), defaultdict(float), defaultdict(float)
     used = 0
@@ -162,6 +184,10 @@ def compute(spot: float, rows, today: date) -> dict:
         levels.append(("GF", "Gamma Flip ca.", round(flip, 2), 0))
     for i, s in enumerate(top, 1):
         levels.append(("OI", f"OI #{i}", s, total[s]))
+
+    mp, mp_exp = max_pain(rows, today)
+    if mp is not None:
+        levels.append(("MP", f"Max Pain {mp_exp:%d.%m.}", mp, 0))
     return {"spot": round(spot, 2), "options_used": used, "levels": levels}
 
 
