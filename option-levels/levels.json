@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T15:40:29Z",
+  "generated_utc": "2026-12-15T20:58:52Z",
   "ref_close_utc": "2026-12-14T21:00:00Z",
   "source": "Yahoo Finance (yfinance), Index-Optionen, ETF als Ersatz",
   "markets": {
@@ -7,14 +7,14 @@
       "index": "^NDX",
       "options_from": "^NDX",
       "scale": 1.0,
-      "index_spot": 25963.66,
-      "options_used": 948,
+      "index_spot": 25762.53,
+      "options_used": 877,
       "levels": [
         {
           "type": "CW",
           "name": "Call Wall",
-          "index_strike": 27500.0,
-          "oi": 1298
+          "index_strike": 25850.0,
+          "oi": 3628
         },
         {
           "type": "PW",
@@ -25,38 +25,44 @@
         {
           "type": "GF",
           "name": "Gamma Flip ca.",
-          "index_strike": 25991.27,
+          "index_strike": 25846.77,
           "oi": 0
         },
         {
           "type": "OI",
           "name": "OI #1",
-          "index_strike": 25850.0,
-          "oi": 3641
-        },
-        {
-          "type": "OI",
-          "name": "OI #2",
           "index_strike": 27000.0,
           "oi": 2798
         },
         {
           "type": "OI",
-          "name": "OI #3",
+          "name": "OI #2",
           "index_strike": 26800.0,
           "oi": 1986
         },
         {
           "type": "OI",
-          "name": "OI #4",
+          "name": "OI #3",
           "index_strike": 26000.0,
           "oi": 1832
         },
         {
           "type": "OI",
-          "name": "OI #5",
+          "name": "OI #4",
           "index_strike": 26200.0,
           "oi": 1721
+        },
+        {
+          "type": "OI",
+          "name": "OI #5",
+          "index_strike": 26600.0,
+          "oi": 811
+        },
+        {
+          "type": "MP",
+          "name": "Max Pain 15.12.",
+          "index_strike": 27200.0,
+          "oi": 0
         }
       ]
     },
@@ -64,8 +70,8 @@
       "index": "^SPX",
       "options_from": "^SPX",
       "scale": 1.0,
-      "index_spot": 6975.35,
-      "options_used": 3899,
+      "index_spot": 6934.05,
+      "options_used": 3728,
       "levels": [
         {
           "type": "CW",
@@ -108,6 +114,12 @@
           "name": "OI #5",
           "index_strike": 6900.0,
           "oi": 63256
+        },
+        {
+          "type": "MP",
+          "name": "Max Pain 15.12.",
+          "index_strike": 7190.0,
+          "oi": 0
         }
       ]
     }
