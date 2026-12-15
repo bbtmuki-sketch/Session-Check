@@ -1,14 +1,14 @@
 {
-  "generated_utc": "2026-12-15T20:58:52Z",
-  "ref_close_utc": "2026-12-14T21:00:00Z",
+  "generated_utc": "2026-12-15T21:01:51Z",
+  "ref_close_utc": "2026-12-15T21:00:00Z",
   "source": "Yahoo Finance (yfinance), Index-Optionen, ETF als Ersatz",
   "markets": {
     "NQ": {
       "index": "^NDX",
       "options_from": "^NDX",
       "scale": 1.0,
-      "index_spot": 25762.53,
-      "options_used": 877,
+      "index_spot": 25728.48,
+      "options_used": 867,
       "levels": [
         {
           "type": "CW",
@@ -25,7 +25,7 @@
         {
           "type": "GF",
           "name": "Gamma Flip ca.",
-          "index_strike": 25846.77,
+          "index_strike": 25849.72,
           "oi": 0
         },
         {
@@ -60,8 +60,8 @@
         },
         {
           "type": "MP",
-          "name": "Max Pain 15.12.",
-          "index_strike": 27200.0,
+          "name": "Max Pain 16.12.",
+          "index_strike": 26700.0,
           "oi": 0
         }
       ]
@@ -70,8 +70,8 @@
       "index": "^SPX",
       "options_from": "^SPX",
       "scale": 1.0,
-      "index_spot": 6934.05,
-      "options_used": 3728,
+      "index_spot": 6928.16,
+      "options_used": 3667,
       "levels": [
         {
           "type": "CW",
@@ -100,25 +100,25 @@
         {
           "type": "OI",
           "name": "OI #3",
-          "index_strike": 7350.0,
-          "oi": 73280
-        },
-        {
-          "type": "OI",
-          "name": "OI #4",
           "index_strike": 7100.0,
           "oi": 63764
         },
         {
           "type": "OI",
-          "name": "OI #5",
+          "name": "OI #4",
           "index_strike": 6900.0,
           "oi": 63256
         },
         {
+          "type": "OI",
+          "name": "OI #5",
+          "index_strike": 7200.0,
+          "oi": 60196
+        },
+        {
           "type": "MP",
-          "name": "Max Pain 15.12.",
-          "index_strike": 7190.0,
+          "name": "Max Pain 16.12.",
+          "index_strike": 7250.0,
           "oi": 0
         }
       ]
