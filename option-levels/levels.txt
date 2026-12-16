@@ -1,4 +1,4 @@
-# AMS Option Levels – erzeugt 2026-12-16T06:26:19Z
+# AMS Option Levels – erzeugt 2026-12-16T09:37:26Z
 # Format: REF;Future;RefZeitUTC;IndexKurs  |  LVL;Future;Typ;Name;IndexStrike;OI
 REF;NQ;2026-12-15T21:00:00Z;25951.63
 LVL;NQ;CW;Call Wall;27500;1295
