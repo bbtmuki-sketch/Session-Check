@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-16T16:19:44.353Z",
+  "generated_at": "2026-12-17T08:56:35.279Z",
   "calendar": {
     "source": "Forex Factory (nfs.faireconomy.media)",
-    "refreshed_at": "2026-12-16T13:45:58.413Z",
+    "refreshed_at": "2026-12-17T08:56:35.439Z",
     "events_week_high_impact_usd": [
       {
         "date": "2026-12-15",
@@ -36,25 +36,25 @@
   },
   "vix": {
     "source": "CBOE",
-    "close": 25.4,
-    "prev_close": 24.61,
-    "change_pct": 3.21,
-    "as_of": "12/15/2026"
+    "close": 23.77,
+    "prev_close": 25.4,
+    "change_pct": -6.42,
+    "as_of": "12/16/2026"
   },
   "spx": {
     "source": "Yahoo Finance (inoffiziell)",
-    "close": 6902.419921875,
+    "close": 6974.080078125,
     "prev_close": 6893.4599609375,
-    "change_pct": 0.13,
+    "change_pct": 1.17,
     "as_of": "2026-12-16"
   },
   "cftc_tff": {
     "source": "CFTC Traders in Financial Futures",
     "status": "ok",
     "market": "E-MINI S&P 500 - CHICAGO MERCANTILE EXCHANGE",
-    "report_date": "2026-12-08",
-    "age_days": 9,
-    "dealer_net": -840626,
-    "leveraged_net": -228878
+    "report_date": "2026-12-14",
+    "age_days": 3,
+    "dealer_net": -898032,
+    "leveraged_net": -158377
   }
 }
