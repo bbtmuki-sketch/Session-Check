@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-16T21:37:00Z",
+  "generated_utc": "2026-12-17T01:54:30Z",
   "ref_close_utc": "2026-12-16T21:00:00Z",
   "source": "Yahoo Finance (yfinance), Index-Optionen, ETF als Ersatz",
   "markets": {
@@ -8,24 +8,24 @@
       "options_from": "^NDX",
       "scale": 1.0,
       "index_spot": 26252.68,
-      "options_used": 1007,
+      "options_used": 932,
       "levels": [
         {
           "type": "CW",
           "name": "Call Wall",
           "index_strike": 27500.0,
-          "oi": 1297
+          "oi": 1296
         },
         {
           "type": "PW",
           "name": "Put Wall",
           "index_strike": 25200.0,
-          "oi": 1823
+          "oi": 1822
         },
         {
           "type": "GF",
           "name": "Gamma Flip ca.",
-          "index_strike": 26177.64,
+          "index_strike": 25999.87,
           "oi": 0
         },
         {
@@ -38,25 +38,25 @@
           "type": "OI",
           "name": "OI #2",
           "index_strike": 27000.0,
-          "oi": 2914
+          "oi": 2883
         },
         {
           "type": "OI",
           "name": "OI #3",
           "index_strike": 26800.0,
-          "oi": 1977
+          "oi": 1976
         },
         {
           "type": "OI",
           "name": "OI #4",
           "index_strike": 26000.0,
-          "oi": 1834
+          "oi": 1829
         },
         {
           "type": "OI",
           "name": "OI #5",
           "index_strike": 26200.0,
-          "oi": 1726
+          "oi": 1721
         },
         {
           "type": "MP",
@@ -71,49 +71,49 @@
       "options_from": "^SPX",
       "scale": 1.0,
       "index_spot": 6974.08,
-      "options_used": 3704,
+      "options_used": 3500,
       "levels": [
         {
           "type": "CW",
           "name": "Call Wall",
           "index_strike": 7000.0,
-          "oi": 190397
+          "oi": 190336
         },
         {
           "type": "PW",
           "name": "Put Wall",
           "index_strike": 6600.0,
-          "oi": 65691
+          "oi": 61812
         },
         {
           "type": "OI",
           "name": "OI #1",
           "index_strike": 7250.0,
-          "oi": 85186
+          "oi": 84144
         },
         {
           "type": "OI",
           "name": "OI #2",
           "index_strike": 7350.0,
-          "oi": 73814
+          "oi": 73532
         },
         {
           "type": "OI",
           "name": "OI #3",
           "index_strike": 7300.0,
-          "oi": 73338
+          "oi": 73127
         },
         {
           "type": "OI",
           "name": "OI #4",
           "index_strike": 7100.0,
-          "oi": 66373
+          "oi": 65756
         },
         {
           "type": "OI",
           "name": "OI #5",
           "index_strike": 6900.0,
-          "oi": 62530
+          "oi": 62488
         },
         {
           "type": "MP",
