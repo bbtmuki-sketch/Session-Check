@@ -1,60 +1,46 @@
 {
-  "generated_at": "2026-12-18T11:38:06.643Z",
+  "generated_at": "2026-12-21T00:29:28.922Z",
   "calendar": {
     "source": "Forex Factory (nfs.faireconomy.media)",
-    "refreshed_at": "2026-12-18T08:52:28.255Z",
+    "refreshed_at": "2026-12-21T00:29:29.044Z",
     "events_week_high_impact_usd": [
       {
-        "date": "2026-12-15",
+        "date": "2026-12-23",
         "time_vienna": "14:30",
-        "title": "Core PPI m/m",
+        "title": "Core PCE Price Index m/m",
         "forecast": "0.2%",
         "previous": "0.3%"
       },
       {
-        "date": "2026-12-15",
+        "date": "2026-12-23",
         "time_vienna": "14:30",
-        "title": "PPI m/m",
-        "forecast": "-0.1%",
-        "previous": "0.3%"
-      },
-      {
-        "date": "2026-12-16",
-        "time_vienna": "14:30",
-        "title": "Core Retail Sales m/m",
-        "forecast": "-0.1%",
-        "previous": "0.6%"
-      },
-      {
-        "date": "2026-12-16",
-        "time_vienna": "14:30",
-        "title": "Retail Sales m/m",
-        "forecast": "0.0%",
-        "previous": "0.2%"
+        "title": "Final GDP q/q",
+        "forecast": "4.3%",
+        "previous": "4.3%"
       }
     ]
   },
   "vix": {
     "source": "CBOE",
-    "close": 20.38,
-    "prev_close": 23.77,
-    "change_pct": -14.26,
-    "as_of": "12/17/2026"
+    "close": 17.39,
+    "prev_close": 20.38,
+    "change_pct": -14.67,
+    "as_of": "12/18/2026"
   },
   "spx": {
     "source": "Yahoo Finance (inoffiziell)",
-    "close": 7196.60009765625,
-    "prev_close": 6974.080078125,
-    "change_pct": 3.19,
-    "as_of": "2026-12-17"
+    "close": 7301.330078125,
+    "prev_close": 7196.60009765625,
+    "change_pct": 1.46,
+    "as_of": "2026-12-18"
   },
   "cftc_tff": {
     "source": "CFTC Traders in Financial Futures",
     "status": "ok",
     "market": "E-MINI S&P 500 - CHICAGO MERCANTILE EXCHANGE",
-    "report_date": "2026-12-14",
-    "age_days": 4,
-    "dealer_net": -898032,
-    "leveraged_net": -158377
+    "report_date": "2026-12-16",
+    "age_days": 5,
+    "dealer_net": -895813,
+    "leveraged_net": -176284
   }
 }
