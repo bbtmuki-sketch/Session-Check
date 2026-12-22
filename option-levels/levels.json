@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-21T21:36:39Z",
+  "generated_utc": "2026-12-22T02:51:19Z",
   "ref_close_utc": "2026-12-21T21:00:00Z",
   "source": "Yahoo Finance (yfinance), Index-Optionen, ETF als Ersatz",
   "markets": {
@@ -8,55 +8,55 @@
       "options_from": "^NDX",
       "scale": 1.0,
       "index_spot": 27897.92,
-      "options_used": 1769,
+      "options_used": 1509,
       "levels": [
         {
           "type": "CW",
           "name": "Call Wall",
           "index_strike": 28475.0,
-          "oi": 1430
+          "oi": 1424
         },
         {
           "type": "PW",
           "name": "Put Wall",
           "index_strike": 26600.0,
-          "oi": 1117
+          "oi": 1112
         },
         {
           "type": "GF",
           "name": "Gamma Flip ca.",
-          "index_strike": 26673.77,
+          "index_strike": 26692.61,
           "oi": 0
         },
         {
           "type": "OI",
           "name": "OI #1",
           "index_strike": 27875.0,
-          "oi": 1447
+          "oi": 1439
         },
         {
           "type": "OI",
           "name": "OI #2",
           "index_strike": 28500.0,
-          "oi": 1379
+          "oi": 1364
         },
         {
           "type": "OI",
           "name": "OI #3",
           "index_strike": 26800.0,
-          "oi": 1270
+          "oi": 1261
         },
         {
           "type": "OI",
           "name": "OI #4",
           "index_strike": 27000.0,
-          "oi": 1145
+          "oi": 1106
         },
         {
           "type": "OI",
           "name": "OI #5",
           "index_strike": 28000.0,
-          "oi": 1145
+          "oi": 1093
         },
         {
           "type": "MP",
@@ -71,55 +71,55 @@
       "options_from": "^SPX",
       "scale": 1.0,
       "index_spot": 7349.16,
-      "options_used": 4824,
+      "options_used": 4553,
       "levels": [
         {
           "type": "CW",
           "name": "Call Wall",
           "index_strike": 7400.0,
-          "oi": 69660
+          "oi": 65917
         },
         {
           "type": "PW",
           "name": "Put Wall",
           "index_strike": 7000.0,
-          "oi": 324015
+          "oi": 322625
         },
         {
           "type": "GF",
           "name": "Gamma Flip ca.",
-          "index_strike": 7395.77,
+          "index_strike": 7405.5,
           "oi": 0
         },
         {
           "type": "OI",
           "name": "OI #1",
           "index_strike": 7250.0,
-          "oi": 101806
+          "oi": 97387
         },
         {
           "type": "OI",
           "name": "OI #2",
           "index_strike": 7300.0,
-          "oi": 87135
+          "oi": 84536
         },
         {
           "type": "OI",
           "name": "OI #3",
           "index_strike": 7200.0,
-          "oi": 84400
+          "oi": 78652
         },
         {
           "type": "OI",
           "name": "OI #4",
           "index_strike": 7100.0,
-          "oi": 64987
+          "oi": 60063
         },
         {
           "type": "OI",
           "name": "OI #5",
           "index_strike": 7500.0,
-          "oi": 64853
+          "oi": 59071
         },
         {
           "type": "MP",
