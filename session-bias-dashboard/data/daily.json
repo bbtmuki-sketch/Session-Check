@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T11:37:49.334Z",
+  "generated_at": "2026-12-23T12:42:44.826Z",
   "calendar": {
     "source": "Forex Factory (nfs.faireconomy.media)",
     "refreshed_at": "2026-12-23T09:11:23.403Z",
@@ -39,7 +39,7 @@
     "status": "ok",
     "market": "E-MINI S&P 500 - CHICAGO MERCANTILE EXCHANGE",
     "report_date": "2026-12-16",
-    "age_days": 7,
+    "age_days": 8,
     "dealer_net": -895813,
     "leveraged_net": -176284
   }
