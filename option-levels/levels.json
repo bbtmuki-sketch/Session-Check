@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-23T01:42:14Z",
+  "generated_utc": "2026-12-23T19:30:50Z",
   "ref_close_utc": "2026-12-22T21:00:00Z",
   "source": "Yahoo Finance (yfinance), Index-Optionen, ETF als Ersatz",
   "markets": {
@@ -7,8 +7,8 @@
       "index": "^NDX",
       "options_from": "^NDX",
       "scale": 1.0,
-      "index_spot": 27528.26,
-      "options_used": 1393,
+      "index_spot": 27757.43,
+      "options_used": 1385,
       "levels": [
         {
           "type": "CW",
@@ -25,7 +25,7 @@
         {
           "type": "GF",
           "name": "Gamma Flip ca.",
-          "index_strike": 27493.91,
+          "index_strike": 27397.4,
           "oi": 0
         },
         {
@@ -44,7 +44,7 @@
           "type": "OI",
           "name": "OI #3",
           "index_strike": 28500.0,
-          "oi": 1329
+          "oi": 1388
         },
         {
           "type": "OI",
@@ -61,7 +61,7 @@
         {
           "type": "MP",
           "name": "Max Pain 23.12.",
-          "index_strike": 27450.0,
+          "index_strike": 27475.0,
           "oi": 0
         }
       ]
@@ -70,14 +70,14 @@
       "index": "^SPX",
       "options_from": "^SPX",
       "scale": 1.0,
-      "index_spot": 7318.07,
-      "options_used": 4548,
+      "index_spot": 7357.57,
+      "options_used": 4395,
       "levels": [
         {
           "type": "CW",
           "name": "Call Wall",
           "index_strike": 7400.0,
-          "oi": 65676
+          "oi": 59546
         },
         {
           "type": "PW",
@@ -88,43 +88,43 @@
         {
           "type": "GF",
           "name": "Gamma Flip ca.",
-          "index_strike": 7446.02,
+          "index_strike": 7372.49,
           "oi": 0
         },
         {
           "type": "OI",
           "name": "OI #1",
           "index_strike": 7250.0,
-          "oi": 96963
+          "oi": 93823
         },
         {
           "type": "OI",
           "name": "OI #2",
           "index_strike": 7300.0,
-          "oi": 84105
+          "oi": 85237
         },
         {
           "type": "OI",
           "name": "OI #3",
           "index_strike": 7200.0,
-          "oi": 81211
+          "oi": 84215
         },
         {
           "type": "OI",
           "name": "OI #4",
-          "index_strike": 7100.0,
-          "oi": 61630
+          "index_strike": 7700.0,
+          "oi": 59784
         },
         {
           "type": "OI",
           "name": "OI #5",
           "index_strike": 7500.0,
-          "oi": 59192
+          "oi": 59241
         },
         {
           "type": "MP",
           "name": "Max Pain 23.12.",
-          "index_strike": 7160.0,
+          "index_strike": 7200.0,
           "oi": 0
         }
       ]
