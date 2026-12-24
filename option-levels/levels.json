@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-24T01:49:39Z",
+  "generated_utc": "2026-12-24T19:27:54Z",
   "ref_close_utc": "2026-12-23T21:00:00Z",
   "source": "Yahoo Finance (yfinance), Index-Optionen, ETF als Ersatz",
   "markets": {
@@ -7,8 +7,8 @@
       "index": "^NDX",
       "options_from": "^NDX",
       "scale": 1.0,
-      "index_spot": 27865.04,
-      "options_used": 1239,
+      "index_spot": 28003.51,
+      "options_used": 1204,
       "levels": [
         {
           "type": "CW",
@@ -25,7 +25,7 @@
         {
           "type": "GF",
           "name": "Gamma Flip ca.",
-          "index_strike": 27473.08,
+          "index_strike": 27317.8,
           "oi": 0
         },
         {
@@ -70,26 +70,20 @@
       "index": "^SPX",
       "options_from": "^SPX",
       "scale": 1.0,
-      "index_spot": 7378.44,
-      "options_used": 4059,
+      "index_spot": 7430.93,
+      "options_used": 3853,
       "levels": [
         {
           "type": "CW",
           "name": "Call Wall",
-          "index_strike": 7400.0,
-          "oi": 57746
+          "index_strike": 7500.0,
+          "oi": 51369
         },
         {
           "type": "PW",
           "name": "Put Wall",
           "index_strike": 7000.0,
           "oi": 319858
-        },
-        {
-          "type": "GF",
-          "name": "Gamma Flip ca.",
-          "index_strike": 7398.61,
-          "oi": 0
         },
         {
           "type": "OI",
@@ -112,14 +106,14 @@
         {
           "type": "OI",
           "name": "OI #4",
-          "index_strike": 7700.0,
-          "oi": 59445
+          "index_strike": 7400.0,
+          "oi": 72314
         },
         {
           "type": "OI",
           "name": "OI #5",
-          "index_strike": 7500.0,
-          "oi": 58231
+          "index_strike": 7700.0,
+          "oi": 59459
         },
         {
           "type": "MP",
