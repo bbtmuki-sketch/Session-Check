@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-25T19:15:26Z",
-  "ref_close_utc": "2026-12-24T21:00:00Z",
+  "generated_utc": "2026-12-26T01:41:50Z",
+  "ref_close_utc": "2026-12-25T21:00:00Z",
   "source": "Yahoo Finance (yfinance), Index-Optionen, ETF als Ersatz",
   "markets": {
     "NQ": {
@@ -25,7 +25,7 @@
         {
           "type": "GF",
           "name": "Gamma Flip ca.",
-          "index_strike": 27377.18,
+          "index_strike": 27392.94,
           "oi": 0
         },
         {
@@ -84,6 +84,12 @@
           "name": "Put Wall",
           "index_strike": 7000.0,
           "oi": 317281
+        },
+        {
+          "type": "GF",
+          "name": "Gamma Flip ca.",
+          "index_strike": 7103.53,
+          "oi": 0
         },
         {
           "type": "OI",
