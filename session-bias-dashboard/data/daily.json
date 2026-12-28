@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T13:22:03.730Z",
+  "generated_at": "2026-12-28T14:51:42.401Z",
   "calendar": {
     "source": "Forex Factory (nfs.faireconomy.media)",
     "refreshed_at": "2026-12-28T10:26:40.997Z",
@@ -22,10 +22,10 @@
   },
   "spx": {
     "source": "Yahoo Finance (inoffiziell)",
-    "close": 7430.93017578125,
-    "prev_close": 7378.43994140625,
-    "change_pct": 0.71,
-    "as_of": "2026-12-24"
+    "close": 7387.16015625,
+    "prev_close": 7430.93017578125,
+    "change_pct": -0.59,
+    "as_of": "2026-12-28"
   },
   "cftc_tff": {
     "source": "CFTC Traders in Financial Futures",
