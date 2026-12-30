@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-30T02:11:01Z",
+  "generated_utc": "2026-12-30T20:08:53Z",
   "ref_close_utc": "2026-12-29T21:00:00Z",
   "source": "Yahoo Finance (yfinance), Index-Optionen, ETF als Ersatz",
   "markets": {
@@ -7,8 +7,8 @@
       "index": "^NDX",
       "options_from": "^NDX",
       "scale": 1.0,
-      "index_spot": 27755.77,
-      "options_used": 1317,
+      "index_spot": 27410.71,
+      "options_used": 1347,
       "levels": [
         {
           "type": "CW",
@@ -25,43 +25,43 @@
         {
           "type": "GF",
           "name": "Gamma Flip ca.",
-          "index_strike": 27688.46,
+          "index_strike": 28454.92,
           "oi": 0
         },
         {
           "type": "OI",
           "name": "OI #1",
-          "index_strike": 27875.0,
-          "oi": 1407
+          "index_strike": 27500.0,
+          "oi": 2388
         },
         {
           "type": "OI",
           "name": "OI #2",
+          "index_strike": 26000.0,
+          "oi": 1852
+        },
+        {
+          "type": "OI",
+          "name": "OI #3",
+          "index_strike": 27875.0,
+          "oi": 1412
+        },
+        {
+          "type": "OI",
+          "name": "OI #4",
           "index_strike": 26600.0,
           "oi": 1358
         },
         {
           "type": "OI",
-          "name": "OI #3",
-          "index_strike": 28500.0,
-          "oi": 1328
-        },
-        {
-          "type": "OI",
-          "name": "OI #4",
-          "index_strike": 26800.0,
-          "oi": 1290
-        },
-        {
-          "type": "OI",
           "name": "OI #5",
-          "index_strike": 28000.0,
-          "oi": 965
+          "index_strike": 28500.0,
+          "oi": 1329
         },
         {
           "type": "MP",
           "name": "Max Pain 30.12.",
-          "index_strike": 27280.0,
+          "index_strike": 27300.0,
           "oi": 0
         }
       ]
@@ -70,61 +70,55 @@
       "index": "^SPX",
       "options_from": "^SPX",
       "scale": 1.0,
-      "index_spot": 7393.4,
-      "options_used": 4413,
+      "index_spot": 7315.52,
+      "options_used": 4622,
       "levels": [
         {
           "type": "CW",
           "name": "Call Wall",
           "index_strike": 7500.0,
-          "oi": 61752
+          "oi": 61807
         },
         {
           "type": "PW",
           "name": "Put Wall",
           "index_strike": 7000.0,
-          "oi": 344379
-        },
-        {
-          "type": "GF",
-          "name": "Gamma Flip ca.",
-          "index_strike": 7445.99,
-          "oi": 0
+          "oi": 344386
         },
         {
           "type": "OI",
           "name": "OI #1",
           "index_strike": 7250.0,
-          "oi": 91813
+          "oi": 92080
         },
         {
           "type": "OI",
           "name": "OI #2",
-          "index_strike": 7200.0,
-          "oi": 75136
+          "index_strike": 7300.0,
+          "oi": 78965
         },
         {
           "type": "OI",
           "name": "OI #3",
           "index_strike": 7400.0,
-          "oi": 75014
+          "oi": 75578
         },
         {
           "type": "OI",
           "name": "OI #4",
-          "index_strike": 7300.0,
-          "oi": 74470
+          "index_strike": 7200.0,
+          "oi": 75380
         },
         {
           "type": "OI",
           "name": "OI #5",
           "index_strike": 7700.0,
-          "oi": 66131
+          "oi": 66635
         },
         {
           "type": "MP",
           "name": "Max Pain 30.12.",
-          "index_strike": 7250.0,
+          "index_strike": 7275.0,
           "oi": 0
         }
       ]
