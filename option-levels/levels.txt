@@ -1,9 +1,9 @@
-# AMS Option Levels – erzeugt 2027-01-01T02:05:27Z
+# AMS Option Levels – erzeugt 2027-01-01T20:45:13Z
 # Format: REF;Future;RefZeitUTC;IndexKurs  |  LVL;Future;Typ;Name;IndexStrike;OI
 REF;NQ;2026-12-31T21:00:00Z;27264.36
 LVL;NQ;CW;Call Wall;28475;1405
 LVL;NQ;PW;Put Wall;27000;1692
-LVL;NQ;GF;Gamma Flip ca.;28281.9;0
+LVL;NQ;GF;Gamma Flip ca.;28197.5;0
 LVL;NQ;OI;OI #1;27500;2211
 LVL;NQ;OI;OI #2;26000;1685
 LVL;NQ;OI;OI #3;27875;1408
