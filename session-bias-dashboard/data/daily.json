@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-31T13:29:36.114Z",
+  "generated_at": "2027-01-01T10:18:13.452Z",
   "calendar": {
     "source": "Forex Factory (nfs.faireconomy.media)",
-    "refreshed_at": "2026-12-31T09:53:31.665Z",
+    "refreshed_at": "2027-01-01T10:18:13.797Z",
     "events_week_high_impact_usd": [
       {
         "date": "2026-12-30",
@@ -15,17 +15,17 @@
   },
   "vix": {
     "source": "CBOE",
-    "close": 16.82,
-    "prev_close": 15.55,
-    "change_pct": 8.17,
-    "as_of": "12/30/2026"
+    "close": 17.69,
+    "prev_close": 16.82,
+    "change_pct": 5.17,
+    "as_of": "12/31/2026"
   },
   "spx": {
     "source": "Yahoo Finance (inoffiziell)",
-    "close": 7331.43994140625,
-    "prev_close": 7393.39990234375,
-    "change_pct": -0.84,
-    "as_of": "2026-12-30"
+    "close": 7265.60986328125,
+    "prev_close": 7331.43994140625,
+    "change_pct": -0.9,
+    "as_of": "2026-12-31"
   },
   "cftc_tff": {
     "source": "CFTC Traders in Financial Futures",
